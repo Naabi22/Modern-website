@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ModernCo - BEM Refactored & Styled</title>
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configure Tailwind to use the desired colors and font -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            // Using the requested 'Montserrat' font
+            fontFamily: {
+              sans: ['Montserrat', 'sans-serif'],
+            },
+            colors: {
+              // Custom colors matching the user's provided CSS intent:
+              'primary': '#0891b2', // Cyan-600 (from user's original CSS)
+              'secondary': '#6366f1', // Indigo-500 (from user's original CSS)
+              
+              // Dark theme colors for a modern look
+              'dark-bg': '#0f172a', // Slate-900
+              'card-bg': '#1e293b', // Slate-800
+              'light-text': '#f1f5f9', // Slate-100 (for white text on dark background)
+              'soft-text': '#94a3b8', // Slate-400 (for secondary text)
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Original Font and Icon Links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+    />
+  </head>
+  
+  <!-- Applying global styles and using the 'dark-bg' for a modern look -->
+  <body class="bg-dark-bg text-light-text font-sans antialiased min-h-screen">
+    
+    <!-- Header Block (Sticky Navbar) -->
+    <header class="header sticky top-0 z-50 bg-dark-bg/95 backdrop-blur-sm shadow-xl">
+      <div class="max-w-7xl mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8 py-4">
+        <!-- Header Logo Element -->
+        <h1 class="header__logo text-3xl font-extrabold text-primary tracking-tight">ModernCo</h1>
+        
+        <!-- Header Nav Element (Hidden on small screens based on your CSS intent) -->
+        <nav class="header__nav hidden md:flex items-center space-x-6">
+          <!-- Navigation List Block/Element -->
+          <ul class="nav__list flex space-x-6 text-base font-medium">
+            <!-- Navigation Item Elements -->
+            <li class="nav__item">
+              <!-- Navigation Link Element -->
+              <a href="#home" class="nav__link text-soft-text hover:text-primary transition duration-200">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="#features" class="nav__link text-soft-text hover:text-primary transition duration-200">Features</a>
+            </li>
+            <li class="nav__item">
+              <a href="#testimonial" class="nav__link text-soft-text hover:text-primary transition duration-200">Testimonial</a>
+            </li>
+            <li class="nav__item">
+              <a href="#contact" class="nav__link text-soft-text hover:text-primary transition duration-200">Contact</a>
+            </li>
+          </ul>
+          <!-- Button Modifier: --started -->
+          <button class="button button--started bg-primary text-white font-semibold py-2 px-5 rounded-xl hover:bg-cyan-700 transition duration-300 shadow-md shadow-primary/50">Get Started</button>
+        </nav>
+        
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-light-text p-2 rounded-md hover:bg-card-bg transition">
+          <i class="ph ph-list text-3xl"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Block (full screen, gradient background) -->
+      <section id="home" class="hero min-h-screen flex flex-col justify-center items-center text-center p-8 lg:p-16" 
+               style="background: linear-gradient(to right bottom, rgba(8, 145, 178, 0.8), rgba(99, 102, 241, 0.8));">
+        <div class="max-w-3xl mx-auto">
+          <!-- Hero Content Element -->
+          <div class="hero__content">
+            <!-- Hero Title Element -->
+            <h1 class="hero__title text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-6 leading-tight">
+              Transform Your Business Today
+            </h1>
+            <!-- Hero Paragraph Element -->
+            <p class="hero__paragraph text-lg md:text-2xl text-white/90 max-w-xl mx-auto mb-10">
+              Discover Innovative solutions that drive growth, enhance productivity, and deliver exceptional results for your business.
+            </p>
+          </div>
+          
+          <!-- Hero Buttons Element -->
+          <div class="hero__buttons flex justify-center space-x-4 flex-wrap gap-4">
+            <!-- Button Modifier: --trial (Primary Color) -->
+            <button class="button button--trial bg-primary text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-primary/50 hover:bg-cyan-700 transition transform hover:-translate-y-0.5 duration-300">Start Free Trial</button>
+            <!-- Button Modifier: --learn-more (Secondary Color) -->
+            <button class="button button--learn-more bg-secondary text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-secondary/50 hover:bg-indigo-600 transition transform hover:translate-y-0.5 duration-300">Learn More</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Block -->
+      <section id="features" class="features py-24 bg-dark-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Section Header Block/Element -->
+          <div class="section__header text-center mb-16 max-w-3xl mx-auto flex flex-col gap-6">
+            <h1 class="section__heading text-4xl font-extrabold text-light-text">Powerful Features</h1>
+            <p class="section__paragraph text-xl text-soft-text">
+              Everything you need to succeed, built with cutting-edge technology and designed for maximum impact.
+            </p>
+          </div>
+
+          <!-- Features Cards Element -->
+          <div class="features__cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+            
+            <!-- Feature Card Block (repeated 6 times) -->
+            
+            <!-- Card 1: Lightning Fast -->
+            <div class="feature-card w-full max-w-sm p-8 bg-card-bg rounded-2xl shadow-xl border border-card-bg hover:border-primary transition duration-300 hover:shadow-2xl hover:translate-y-[-4px]">
+              <!-- Icon Wrapper Modifier: --primary -->
+              <span class="feature-card__icon-wrapper feature-card__icon-wrapper--primary inline-flex items-center justify-center p-4 rounded-lg bg-primary/20 text-primary mb-6">
+                <i class="ph ph-lightning text-3xl"></i> 
+              </span>
+              <h3 class="feature-card__title text-xl font-bold mb-3">Lightning Fast</h3>
+              <p class="feature-card__text text-soft-text">Experience blazing-fast performance with our optimized infrastructure and cutting-edge technology stack.</p>
+            </div>
+            
+            <!-- Card 2: Secure & Reliable -->
+            <div class="feature-card w-full max-w-sm p-8 bg-card-bg rounded-2xl shadow-xl border border-card-bg hover:border-secondary transition duration-300 hover:shadow-2xl hover:translate-y-[-4px]">
+              <!-- Icon Wrapper Modifier: --secondary -->
+              <span class="feature-card__icon-wrapper feature-card__icon-wrapper--secondary inline-flex items-center justify-center p-4 rounded-lg bg-secondary/20 text-secondary mb-6">
+                <i class="ph ph-shield-check text-3xl"></i> 
+              </span>
+              <h3 class="feature-card__title text-xl font-bold mb-3">Secure & Reliable</h3>
+              <p class="feature-card__text text-soft-text">Your data is protected with enterprise-grade security and 99.9% uptime guarantee for peace of mind.</p>
+            </div>
+            
+            <!-- Card 3: User Friendly -->
+            <div class="feature-card w-full max-w-sm p-8 bg-card-bg rounded-2xl shadow-xl border border-card-bg hover:border-primary transition duration-300 hover:shadow-2xl hover:translate-y-[-4px]">
+              <!-- Icon Wrapper Modifier: --primary -->
+              <span class="feature-card__icon-wrapper feature-card__icon-wrapper--primary inline-flex items-center justify-center p-4 rounded-lg bg-primary/20 text-primary mb-6">
+                <i class="ph ph-heart text-3xl"></i> 
+              </span>
+              <h3 class="feature-card__title text-xl font-bold mb-3">User Friendly</h3>
+              <p class="feature-card__text text-soft-text">Intuitive design and seamless user experience that makes complex tasks simple and enjoyable.</p>
+            </div>
+
+            <!-- Card 4: Customizable -->
+            <div class="feature-card w-full max-w-sm p-8 bg-card-bg rounded-2xl shadow-xl border border-card-bg hover:border-secondary transition duration-300 hover:shadow-2xl hover:translate-y-[-4px]">
+              <!-- Icon Wrapper Modifier: --secondary -->
+              <span class="feature-card__icon-wrapper feature-card__icon-wrapper--secondary inline-flex items-center justify-center p-4 rounded-lg bg-secondary/20 text-secondary mb-6">
+                <i class="ph ph-intersect-three text-3xl"></i> 
+              </span>
+              <h3 class="feature-card__title text-xl font-bold mb-3">Customizable</h3>
+              <p class="feature-card__text text-soft-text">Tailor every aspect to fit your unique needs with our flexible and powerful customization options.</p>
+            </div>
+
+            <!-- Card 5: Analytics -->
+            <div class="feature-card w-full max-w-sm p-8 bg-card-bg rounded-2xl shadow-xl border border-card-bg hover:border-primary transition duration-300 hover:shadow-2xl hover:translate-y-[-4px]">
+              <!-- Icon Wrapper Modifier: --primary -->
+              <span class="feature-card__icon-wrapper feature-card__icon-wrapper--primary inline-flex items-center justify-center p-4 rounded-lg bg-primary/20 text-primary mb-6">
+                <i class="ph ph-chart-bar text-3xl"></i> 
+              </span>
+              <h3 class="feature-card__title text-xl font-bold mb-3">Analytics</h3>
+              <p class="feature-card__text text-soft-text">Gain valuable insights with comprehensible analytics reporting tools to drive informed decisions.</p>
+            </div>
+
+            <!-- Card 6: 24/7 Support -->
+            <div class="feature-card w-full max-w-sm p-8 bg-card-bg rounded-2xl shadow-xl border border-card-bg hover:border-secondary transition duration-300 hover:shadow-2xl hover:translate-y-[-4px]">
+              <!-- Icon Wrapper Modifier: --secondary -->
+              <span class="feature-card__icon-wrapper feature-card__icon-wrapper--secondary inline-flex items-center justify-center p-4 rounded-lg bg-secondary/20 text-secondary mb-6">
+                <i class="ph ph-lifebuoy text-3xl"></i> 
+              </span>
+              <h3 class="feature-card__title text-xl font-bold mb-3">24/7 Support</h3>
+              <p class="feature-card__text text-soft-text">Get help whenever you need it with our dedicated support team available around the clock.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Block -->
+      <section id="testimonial" class="testimonials py-24 bg-card-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Section Header Block/Element -->
+          <div class="section__header text-center mb-16 max-w-3xl mx-auto flex flex-col gap-6">
+            <h1 class="section__heading text-4xl font-extrabold text-light-text">What Our Customers Say</h1>
+            <p class="section__paragraph text-xl text-soft-text">
+              Don't just take our word for it. Here's what real customers have to say about their experience.
+            </p>
+          </div>
+
+          <!-- Testimonials Cards Element -->
+          <div class="testimonials__cards grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
+            
+            <!-- Testimonial Card Block (repeated 3 times) -->
+            
+            <!-- Card 1 -->
+            <div class="testimonial-card w-full max-w-sm p-8 bg-dark-bg rounded-2xl shadow-xl border border-dark-bg hover:border-primary transition duration-300">
+              <!-- Testimonial Stars Element -->
+              <div class="testimonial-card__stars text-yellow-400 mb-4 flex space-x-1">
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+              </div>
+              <p class="testimonial-card__quote text-lg italic text-soft-text mb-6">
+                "This platform has completely transformed how we operate. The intuitive interface and powerful features have increased our productivity by 300%." 
+              </p>
+              <!-- Testimonial Footer Element -->
+              <div class="testimonial-card__footer flex items-center mt-4">
+                <!-- Customer Avatar Modifier: --primary -->
+                <span class="testimonial-card__avatar testimonial-card__avatar--primary w-14 h-14 flex items-center justify-center rounded-full bg-primary text-white text-xl font-bold mr-4 shrink-0">SM</span>
+                <!-- Customer Name Element -->
+                <div class="testimonial-card__customer-name">
+                  <h3 class="text-light-text font-semibold">Sarah Mitchell</h3>
+                  <p class="text-sm text-soft-text">CEO, TechCorp</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="testimonial-card w-full max-w-sm p-8 bg-dark-bg rounded-2xl shadow-xl border border-dark-bg hover:border-secondary transition duration-300">
+              <!-- Testimonial Stars Element -->
+              <div class="testimonial-card__stars text-yellow-400 mb-4 flex space-x-1">
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+              </div>
+              <p class="testimonial-card__quote text-lg italic text-soft-text mb-6">
+                "Outstanding customer support and rock-solid reliability. We've been using this for 2 years and couldn't be happier with the results."
+              </p>
+              <!-- Testimonial Footer Element -->
+              <div class="testimonial-card__footer flex items-center mt-4">
+                <!-- Customer Avatar Modifier: --secondary -->
+                <span class="testimonial-card__avatar testimonial-card__avatar--secondary w-14 h-14 flex items-center justify-center rounded-full bg-secondary text-white text-xl font-bold mr-4 shrink-0">MJ</span>
+                <!-- Customer Name Element -->
+                <div class="testimonial-card__customer-name">
+                  <h3 class="text-light-text font-semibold">Michael Johnson</h3>
+                  <p class="text-sm text-soft-text">CTO, InnovateLab</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="testimonial-card w-full max-w-sm p-8 bg-dark-bg rounded-2xl shadow-xl border border-dark-bg hover:border-primary transition duration-300">
+              <!-- Testimonial Stars Element -->
+              <div class="testimonial-card__stars text-yellow-400 mb-4 flex space-x-1">
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+                <i class="ph-fill ph-star text-xl"></i>
+              </div>
+              <p class="testimonial-card__quote text-lg italic text-soft-text mb-6">
+                "The analysis and insights have been game-changing for our business. We can now make data-driven decisions with confidence."
+              </p>
+              <!-- Testimonial Footer Element -->
+              <div class="testimonial-card__footer flex items-center mt-4">
+                <!-- Customer Avatar Modifier: --primary -->
+                <span class="testimonial-card__avatar testimonial-card__avatar--primary w-14 h-14 flex items-center justify-center rounded-full bg-primary text-white text-xl font-bold mr-4 shrink-0">EC</span>
+                <!-- Customer Name Element -->
+                <div class="testimonial-card__customer-name">
+                  <h3 class="text-light-text font-semibold">Emily Chen</h3>
+                  <p class="text-sm text-soft-text">Marketing Director, GrowthCo</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Block -->
+      <section class="cta py-24 bg-dark-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- CTA Wrapper Element (Uses the primary color for the background as per your original CSS) -->
+          <div class="cta__wrapper text-center p-8 md:p-12 bg-primary rounded-3xl shadow-2xl shadow-primary/40 text-white flex flex-col gap-6">
+            <!-- CTA Heading Element -->
+            <h3 class="cta__heading text-3xl md:text-4xl font-extrabold text-white">
+              Ready to Transform Your Business?
+            </h3>
+            <!-- CTA Paragraph Element -->
+            <p class="cta__paragraph text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
+              "Join thousands of satisfied customers who have already revolutionized their workflow. Start your free trial today."
+            </p>
+            <!-- CTA Buttons Element -->
+            <div class="cta__buttons flex justify-center space-x-4 flex-wrap gap-4 mt-2">
+              <!-- Button Modifier: --free (White button with primary text) -->
+              <button class="button button--free bg-white text-primary font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-gray-100 transition duration-300 uppercase text-sm tracking-wider">Start Free Trial</button>
+              <!-- Button Modifier: --demo (Transparent button with white border/text) -->
+              <button class="button button--demo bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-xl hover:bg-white/10 transition duration-300 uppercase text-sm tracking-wider">Schedule Demo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Block -->
+    <footer class="footer bg-dark-bg border-t border-card-bg mt-10">
+      <div class="max-w-7xl mx-auto px-4 py-8 text-center text-soft-text text-sm">
+        &copy; 2024 ModernCo. All rights reserved. | Built with BEM and Tailwind CSS.
+      </div>
+    </footer>
+  </body>
+</html>
