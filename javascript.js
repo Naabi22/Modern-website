@@ -28,4 +28,4 @@ console.log(x);
 console.log(big);
 
 // String Manipulation
-let
+let firstName = "Faatiha";
