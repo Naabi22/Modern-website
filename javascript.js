@@ -28,9 +28,4 @@ console.log(x);
 console.log(big);
 
 // String Manipulation
-
-let firstname = "Jubril";
-
-console.log("My name is" + " " + firstname); //concatenation
-
-// Template Literals
+let
