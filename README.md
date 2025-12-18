@@ -1,2 +1,3 @@
-# github-know-more
-Demo project for tutorial
+# Github know more
+
+This is a demo project for my Git tutorial
