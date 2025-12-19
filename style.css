@@ -347,3 +347,7 @@ padding: 0 5rem;
   border: 2px solid #fff;
   color: #fff;
 }
+.btn-demo:hover{
+  background-color: #fff;
+  color: #0891b2;
+}

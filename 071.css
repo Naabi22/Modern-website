@@ -517,3 +517,8 @@ body {
         flex: auto;
     }
 }
+.btn-demo {
+  text-transform: capitalize;
+  background-color: transparent;
+  border: 2px solid #fff;
+  color: #fff;}
